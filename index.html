@@ -270,6 +270,30 @@ footer .wrap{padding-block:64px 40px;display:flex;flex-wrap:wrap;justify-content
 <section class="wrap" id="projects">
   <h2 class="h2">Projects</h2>
   <div class="list">
+    <details class="row" id="p-housingmatch">
+      <summary><span class="row-top"><span class="name">HousingMatch NYC</span><span class="state live">Live</span></span>
+        <span class="one">A bilingual web app that finds the NYC housing lotteries a household may qualify for, then helps them get ready to apply.</span></summary>
+      <div class="detail">
+        <p><b>Problem.</b> Housing Connect lists every lottery, but it doesn't tell you which ones fit your income and family size. Many applicants apply blindly, miss deadlines, or aren't ready when the documents request comes.</p>
+        <p><b>What I built.</b> Browse open lotteries by borough, apartment size and type (lottery, re-rental, waiting list). A short quiz estimates which ones fit a household by income and size, clearly labeled as preliminary. A free account saves homes and sends deadline alerts. A documents checklist, based on HPD's official list, and an AI helper answer the next questions. Everything is in English and 中文.</p>
+        <p><b>How.</b> Listings sync from NYC Open Data, and each lottery's official income table is checked by hand. Re-rentals and waiting lists are kept separate from new lotteries, and a listing is never marked open just because it has no deadline. I built it as product lead with a team of AI agents (Claude, ChatGPT, Codex and Muse) and approved every release myself.</p>
+        <div class="stats"><div class="stat"><b>41</b><span>open lotteries listed</span></div><div class="stat"><b>EN · 中文</b><span>fully bilingual</span></div></div>
+        <p class="stack">Next.js · TypeScript · Supabase · Vercel · NYC Open Data · HPD AMI table</p>
+        <p class="links-row"><a class="ext" href="https://housingmatch-nyc.vercel.app/listings" target="_blank" rel="noopener">Visit HousingMatch NYC ↗</a></p>
+      </div>
+    </details>
+    <details class="row" id="p-aiceo">
+      <summary><span class="row-top"><span class="name">AI CEO World</span><span class="state built">Demo</span></span>
+        <span class="one">Learn AI by doing it: run your own office of AI teammates, for your life or your startup.</span></summary>
+      <div class="detail">
+        <p><b>Problem.</b> Most people hear about AI agents but never get to manage one safely. Tutorials explain; they don't let you practice.</p>
+        <p><b>What I'm building.</b> You design an avatar and walk around a 2D office. Talk to an AI teammate, and it proposes a piece of work. An approval card shows exactly what it will do, and nothing happens until you approve or reject it. Every action is logged. Missions earn XP, one account holds both a Life and a Founder workspace, and a read-only link lets you share your office.</p>
+        <p><b>How.</b> The free demo agent is the default. Paid AI only turns on when it is switched on on purpose, so a stray key can never start spending. Data is locked to each user with database row-level security. I lead the product with a team of AI agents coordinating the work.</p>
+        <p class="stack">Next.js · TypeScript · Supabase (Postgres, row-level security) · Claude API</p>
+        <p class="links-row"><a class="ext" href="https://ai-ceo-world.vercel.app/" target="_blank" rel="noopener">Try the demo ↗</a></p>
+        <p class="soon">Free demo v0.1: uses a built-in demo AI, so no account or cost. Still in development.</p>
+      </div>
+    </details>
     <details class="row" id="p-assistant">
       <summary><span class="row-top"><span class="name">Housing Lottery AI Assistant</span><span class="state live">Live</span></span>
         <span class="one">A Mandarin chatbot that explains NYC housing lotteries in plain words.</span></summary>
@@ -290,18 +314,6 @@ footer .wrap{padding-block:64px 40px;display:flex;flex-wrap:wrap;justify-content
         <p class="links-row"><a class="ext" href="https://jade-sales-copilot.streamlit.app/" target="_blank" rel="noopener">Try the live demo ↗</a><a class="ext" href="https://github.com/jadeyaohu/sales-copilot" target="_blank" rel="noopener">View code ↗</a><span class="soon">Live demo link coming soon</span></p>
       </div>
     </details>
-    <details class="row" id="p-matcher">
-      <summary><span class="row-top"><span class="name">NYC Housing Lottery Matcher</span><span class="state built">Demo</span></span>
-        <span class="one">Matches a household's income to open lotteries using NYC Open Data.</span></summary>
-      <div class="detail">
-        <p><b>Problem.</b> Applicants don't know which lotteries fit their income and household, so many apply blindly or pay someone.</p>
-        <p><b>What I built.</b> Enter household size and income. It works out the % of Area Median Income and income band, lists lotteries with units in that band and size, and shows preferences that may apply.</p>
-        <p><b>What I found.</b> On Nov 1, 2026, 25 of the 26 lotteries marked "Active" were past their deadline, so the tool uses the deadline to decide what's open.</p>
-        <div class="stats"><div class="stat"><b>1,754</b><span>lotteries since 2020</span></div><div class="stat"><b>2,150</b><span>buildings</span></div></div>
-        <p class="stack">Python · pandas · Streamlit · NYC Open Data · HPD AMI table</p>
-        <p class="links-row"><a class="ext" href="https://jade-nyc-lottery-matcher.streamlit.app/" target="_blank" rel="noopener">Try the live demo ↗</a><a class="ext" href="https://github.com/jadeyaohu/nyc-housing-lottery-matcher" target="_blank" rel="noopener">View code ↗</a><span class="soon">Live demo link coming soon</span></p>
-      </div>
-    </details>
     <details class="row" id="p-compliq">
       <summary><span class="row-top"><span class="name">CompliQ</span><span class="state proto">Prototype</span></span>
         <span class="one">AI income review for affordable housing applications.</span></summary>
@@ -309,7 +321,7 @@ footer .wrap{padding-block:64px 40px;display:flex;flex-wrap:wrap;justify-content
         <p><b>Problem.</b> Income checks still mean reading pay stubs, tax returns and bank statements by hand.</p>
         <p><b>What I built.</b> A prototype that extracts income data from documents, checks it against program rules, and sends uncertain cases to a human reviewer. Tested with synthetic documents only.</p>
         <p class="stack">AWS · PostgreSQL · Claude API</p>
-        <p class="links-row"><a class="ext" href="https://v0-compliq-document-processing.vercel.app/" target="_blank" rel="noopener">Try the prototype ↗</a></p>
+        <p class="links-row"><a class="ext" href="https://v0-compliq-document-processing.vercel.app/" target="_blank" rel="noopener">Try the prototype ↗</a><a class="ext" href="https://github.com/jadeyaohu/v0-compliq-document-processing" target="_blank" rel="noopener">View code ↗</a></p>
         <p class="soon">Demo only: please use sample documents, not real personal documents.</p>
       </div>
     </details>
@@ -334,6 +346,7 @@ footer .wrap{padding-block:64px 40px;display:flex;flex-wrap:wrap;justify-content
       <p class="big">Let's talk about SDR/BDR roles, AI tools, or NYC housing.</p>
       <div class="contact-row">
         <a href="https://www.linkedin.com/in/yaohu51" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/jadeyaohu" target="_blank" rel="noopener">GitHub</a>
         <button type="button" class="copy-email">jadeyaohu@gmail.com · copy</button>
         <button type="button" class="resume-link open-cv">view résumé</button>
       </div>
@@ -373,8 +386,8 @@ footer .wrap{padding-block:64px 40px;display:flex;flex-wrap:wrap;justify-content
 /* ---------- chat (pre-written answers) ---------- */
 var ANSWERS = [
   {chip:"view cv", show:true, action:"cv", k:["cv","resume","résumé"], a:"Opening my résumé."},
-  {chip:"AI projects", show:true, k:["build","project","tool","ai","made","chatbot","copilot","compliq","matcher","portfolio"],
-   a:'Four so far: a live Mandarin chatbot for NYC housing applicants (150+ questions, ~50 users), an AI Sales Copilot that researches leads and drafts outreach for approval, a housing lottery matcher on NYC Open Data, and CompliQ, a compliance review prototype. <a href="#projects">See them ↓</a>'},
+  {chip:"AI projects", show:true, k:["build","project","tool","ai","made","chatbot","copilot","compliq","matcher","portfolio","housingmatch","housing match","ceo","ai ceo"],
+   a:'Five so far: <a href="#p-housingmatch">HousingMatch NYC</a>, a live bilingual site that matches households to NYC housing lotteries; <a href="#p-aiceo">AI CEO World</a>, an office of AI teammates you manage and approve, now in development; a live Mandarin chatbot for NYC housing applicants (150+ questions, ~50 users), an AI Sales Copilot that researches leads and drafts outreach for approval, and CompliQ, a compliance review prototype. <a href="#projects">See them ↓</a>'},
   {chip:"sales experience", show:true, k:["sales","sell","sdr","bdr","outbound","cold","pipeline","quota","experience","call","prospect"],
    a:"As a co-founder I built a pipeline from zero: ~100 new contacts a day by cold calls, WeChat, email and seller communities, and 20+ paying clients a month. Today I make ~60 calls and book ~20 tours a week."},
   {chip:"why AI sales?", k:["why","switch","change","motivation","want","goal","sales?"],
